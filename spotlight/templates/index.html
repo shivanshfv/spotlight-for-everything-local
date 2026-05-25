@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spotlight for Everything</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">▣</span>
+      <h1>Spotlight for Everything</h1>
+    </div>
+    <div class="stats">
+      <span><strong>{{ stats.total }}</strong> docs</span>
+      <span><strong>{{ stats.tags }}</strong> tags</span>
+      <span><strong>{{ stats.relationships }}</strong> rels</span>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <section>
+        <h2>Kind</h2>
+        <div id="kind-filters" class="filters">
+          {% for k in kinds %}
+            <label><input type="checkbox" value="{{ k }}" /> {{ k }} <span class="count">{{ stats.by_kind[k] }}</span></label>
+          {% endfor %}
+        </div>
+      </section>
+      <section>
+        <h2>Tags</h2>
+        <div id="tag-filters" class="filters">
+          <label><input type="radio" name="tag" value="" checked /> all</label>
+          {% for t in tags %}
+            <label><input type="radio" name="tag" value="{{ t.name }}" /> {{ t.name }} <span class="count">{{ t.count }}</span></label>
+          {% endfor %}
+        </div>
+      </section>
+      <section>
+        <h2>View</h2>
+        <div class="view-toggle">
+          <button data-view="list" class="active">List</button>
+          <button data-view="graph">Graph</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div class="search-bar">
+        <input id="q" type="search" placeholder="Search the index — try   marathon OR fitness   or   path:notes  " autofocus />
+        <span class="hint">FTS5 syntax supported: <code>"exact phrase"</code>, <code>foo OR bar</code>, <code>foo NOT bar</code></span>
+      </div>
+
+      <div id="list-view" class="view active">
+        <div id="results"></div>
+        <div id="empty" class="empty">Type to search. Need an index? Run <code>spotlight index ~/Documents</code> in your terminal.</div>
+      </div>
+
+      <div id="graph-view" class="view">
+        <div id="graph-canvas"></div>
+        <p class="hint" style="padding:8px 16px;">Showing up to 200 most recently indexed documents. Edges are tag co-membership + explicit relationships.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
